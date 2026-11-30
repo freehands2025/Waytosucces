@@ -1,6 +1,12 @@
-// Add your study materials inside the array below.
-// PDF example: {class:6,subject:"Science",title:"Term 1 Notes",type:"pdf",url:"materials/class-6/term-1.pdf",date:"2026-11-30",description:"Chapter notes"}
-// Video example: {class:8,subject:"English",title:"Animated Grammar Lesson",type:"video",url:"https://www.youtube.com/watch?v=VIDEO_ID",date:"2026-11-30",description:"Watch the lesson"}
 window.WTS_MATERIALS = [
-  // Add entries here. The newest date appears first on the Home page.
-];
+  {
+    "id": "b3df8abd-cc94-475a-9a9b-e4fe807b4d24",
+    "class": 10,
+    "subject": "English",
+    "title": "Sample pages",
+    "type": "pdf",
+    "url": "materials/class-10/sample-pages-f28bd22f.pdf",
+    "date": "2026-11-30",
+    "description": ""
+  }
+];\n
