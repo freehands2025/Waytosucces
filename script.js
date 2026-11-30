@@ -1,11 +1,6 @@
 const CLASSES = [6,7,8,9,10,11,12];
 const CLASS_TONES = {6:"tone-6",7:"tone-7",8:"tone-8",9:"tone-9",10:"tone-10",11:"tone-11",12:"tone-12"};
-// Add new materials in this list. For a PDF, set type:"pdf" and url to the PDF file.
-// For a YouTube lesson, set type:"video" and url to its YouTube link.
-const MATERIALS = [
-  // Example: {class:6,subject:"Science",title:"Term 1 - Lesson 1 Notes",type:"pdf",url:"materials/class-6/lesson-1.pdf",date:"2026-11-30",description:"Chapter notes"},
-  // Example: {class:8,subject:"English",title:"Animated Grammar Lesson",type:"video",url:"https://www.youtube.com/watch?v=VIDEO_ID",date:"2026-11-30",description:"Watch the lesson"}
-];
+const MATERIALS = window.WTS_MATERIALS || [];
 const grid = document.getElementById("homeClassGrid");
 const recent = document.getElementById("recentMaterials");
 const resources = document.getElementById("classResources");
