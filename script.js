@@ -25,7 +25,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
     const response = await fetch("resources.js?refresh=" + Date.now(), { cache: "no-store" });
     if (!response.ok) throw new Error("Could not load resources.js (" + response.status + ")");
     const source = await response.text();
-    const match = source.match(/window\\.WTS_MATERIALS\\s*=\\s*(\\[[\\s\\S]*?\\])\\s*;/);
+    const match = source.match(/window\.WTS_MATERIALS\s*=\s*(\[[\s\S]*?\])\s*;/);
     if (!match) throw new Error("Materials list format was not recognised.");
     const parsed = JSON.parse(match[1]);
     MATERIALS = Array.isArray(parsed) ? parsed : [];
