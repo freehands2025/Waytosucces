@@ -10,10 +10,10 @@ A lightweight, responsive HTML/CSS/JavaScript website for Way to Success Publica
 - Responsive layout for mobile, tablet and desktop
 
 ## Add your logo
-Upload your WTS logo to the `assets` folder and name the file exactly `wts-logo.png`. The header will display it automatically.
+Your WTS logo is currently displayed from the WordPress media URL. If you later move the site to another host, upload the logo image and update the image URL in `index.html`.
 
 ## Add PDF or video materials
-Open `resources.js` and add an object inside the `MATERIALS` array.
+Open `resources.js` and add an object inside the `window.WTS_MATERIALS` array.
 
 PDF example:
 ```js
