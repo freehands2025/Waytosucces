@@ -1,6 +1,6 @@
 const CLASSES = [6,7,8,9,10,11,12];
 const CLASS_TONES = {6:"tone-6",7:"tone-7",8:"tone-8",9:"tone-9",10:"tone-10",11:"tone-11",12:"tone-12"};
-const MATERIALS = window.WTS_MATERIALS || [];
+let MATERIALS = [];
 const grid = document.getElementById("homeClassGrid");
 const recent = document.getElementById("recentMaterials");
 const resources = document.getElementById("classResources");
@@ -19,4 +19,18 @@ document.querySelectorAll(".filter-button").forEach(b=>b.addEventListener("click
 document.getElementById("resourceSearch").addEventListener("input",renderResources);
 document.getElementById("menuToggle").addEventListener("click",()=>{const nav=document.getElementById("mainNav");const open=nav.classList.toggle("open");document.getElementById("menuToggle").setAttribute("aria-expanded",String(open))});
 document.getElementById("year").textContent=new Date().getFullYear();
-renderHome();
+// Load the latest materials directly, bypassing browser cache.
+(async function loadLatestMaterials(){
+  try {
+    const response = await fetch("resources.js?refresh=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load resources.js (" + response.status + ")");
+    const source = await response.text();
+    const match = source.match(/window\\.WTS_MATERIALS\\s*=\\s*(\\[[\\s\\S]*?\\])\\s*;/);
+    if (!match) throw new Error("Materials list format was not recognised.");
+    const parsed = JSON.parse(match[1]);
+    MATERIALS = Array.isArray(parsed) ? parsed : [];
+    renderHome();
+    if (document.getElementById("classPage").classList.contains("active")) renderResources();
+    console.log("WTS materials loaded:", MATERIALS.length);
+  } catch (error) { console.error("WTS materials could not be loaded:", error); }
+})();
