@@ -9,4 +9,4 @@ window.WTS_MATERIALS = [
     "date": "2026-11-30",
     "description": ""
   }
-];\n
+];;
